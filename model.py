@@ -10,6 +10,11 @@ label_encoder = joblib.load("label_encoder.pkl")
 
 app = FastAPI()
 
+# Lightweight health check for Render
+@app.get("/")
+def root():
+    return {"status": "ok"}
+
 # Define the expected input structure
 class MilkInput(BaseModel):
     pH: float
